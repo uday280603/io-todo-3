@@ -1,0 +1,30 @@
+<div class="card" *ngIf="getAllTodos.length > 0 ;else noData">
+  <div class="card-body">
+    <ul class="list-group">
+      <li
+        class="list-group-item d-flex justify-content-between"
+        *ngFor="let todo of getAllTodos ; trackBy trackByFun"
+      >
+        <div >
+          <strong>{{ todo.todoItem  }}</strong
+          ><small
+            class="badge px-3 py-2 text-white ms-2 mr-2"
+            [ngClass]="{
+              'badge-success': todo.isCompleted,
+              'badge-danger': !todo.isCompleted
+            }"
+          >
+            {{ todo.isCompleted ? "Completed" : "Not-Completed" }}
+          </small>
+        </div>
+        <div class="d-flex justify-content-between">
+          <button mat-raised-button color="primary" class="mr-2" (click)="onEdit(todo)">Edit</button>
+          <button mat-raised-button color="warn" (click)="onRemove(todo.id)">Remove</button>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+<ng-template #noData>
+  <p class="alert alert-danger">NO TODOS...!</p>
+</ng-template>
